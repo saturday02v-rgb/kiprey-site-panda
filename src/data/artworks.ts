@@ -75,7 +75,7 @@ export type Artwork = {
       {
         id: "comission_kotucho2",
         title: "Kotucho with the Portrait",
-        image: "Comission_kotucho2.jpeg",
+        image: "/images/Comission_kotucho2.jpeg",
         size: "40 x 40 cm",
         price: "Sold",
         medium: "Oil on canvas",
@@ -87,7 +87,7 @@ export type Artwork = {
       {
         id: "comission_toepie",
         title: "Toepie",
-        image: "Comission_Toepie.jpeg",
+        image: "/images/Comission_Toepie.jpg",
         size: "24 x 30 cm",
         price: "Sold",
         medium: "Oil on canvas board",
@@ -111,7 +111,7 @@ export type Artwork = {
       {
         id: "comission_forFabienne",
         title: "Family portrait of Smokey, Punky and Tinus",
-        image: "Comission_T-Rex.jpeg",
+        image: "/images/Comission_forFabienne.jpeg",
         size: "24 x 30 cm",
         price: "Sold",
         medium: "Oil on canvas board",
