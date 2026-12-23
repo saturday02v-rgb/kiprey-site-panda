@@ -22,16 +22,16 @@ export default function ArtworkImage({
 }: ArtworkImageProps) {
   const imageRef = useRef<HTMLImageElement>(null);
   const [loadedImage, setLoadedImage] = useState<string | null>(null);
-  const isLoaded =
-    loadedImage === artwork.image || loadedArtworkImages.has(artwork.image);
+  const imageCacheKey = `${artwork.image}:${sizes}`;
+  const isLoaded = loadedImage === imageCacheKey || loadedArtworkImages.has(imageCacheKey);
   const previewSrc = `/images/previews/${artwork.image.split("/").pop()}.jpg`;
 
   useLayoutEffect(() => {
     if (imageRef.current?.complete && imageRef.current.naturalWidth > 0) {
-      loadedArtworkImages.add(artwork.image);
-      setLoadedImage(artwork.image);
+      loadedArtworkImages.add(imageCacheKey);
+      setLoadedImage(imageCacheKey);
     }
-  }, [artwork.image]);
+  }, [artwork.image, imageCacheKey]);
 
   return (
     <span style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
@@ -58,8 +58,8 @@ export default function ArtworkImage({
         priority={priority}
         className={className}
         onLoad={() => {
-          loadedArtworkImages.add(artwork.image);
-          setLoadedImage(artwork.image);
+          loadedArtworkImages.add(imageCacheKey);
+          setLoadedImage(imageCacheKey);
         }}
         style={{
           objectFit: mode,
