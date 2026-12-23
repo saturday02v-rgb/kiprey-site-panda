@@ -63,7 +63,7 @@ export type Artwork = {
       {
         id: "comission_kotucho",
         title: "Kotucho",
-        image: "Comission_kotucho.jpeg",
+        image: "/images/Comission_kotucho.jpeg",
         size: "40 x 40 cm",
         price: "Sold",
         medium: "Oil on canvas",
@@ -99,7 +99,7 @@ export type Artwork = {
       {
         id: "comission_t-rex",
         title: "T-Rex",
-        image: "Comission_T-Rex.jpeg",
+        image: "/images/Comission_T-Rex.jpeg",
         size: "24 x 30 cm",
         price: "Sold",
         medium: "Oil on canvas board",

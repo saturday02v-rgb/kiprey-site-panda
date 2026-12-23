@@ -12,6 +12,9 @@ const selectedWorkIds = [
     "girl-with-flowers",
     "watching-the-garden",
     "hunting-fox",
+    "minding-own-business",
+    "comission_kotucho",
+    "comission_t-rex",
   ];
   
   const selectedWorks = artworks.filter((artwork) =>
