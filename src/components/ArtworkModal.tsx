@@ -2,6 +2,7 @@
 "use client";
 
 import ArtworkImage from "./ArtworkImage";
+import ContactButton from "./ContactButton";
 import { useEffect } from "react";
 import { css } from "../../styled-system/css";
 import type { Artwork } from "../data/artworks";
@@ -23,6 +24,7 @@ export default function ArtworkModal({
     if (!artwork) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (document.querySelector("[data-contact-modal='true']")) return;
       if (event.key === "Escape") onClose();
       if (event.key === "ArrowLeft") onPrevious();
       if (event.key === "ArrowRight") onNext();
@@ -38,6 +40,9 @@ export default function ArtworkModal({
   }, [artwork, onClose, onPrevious, onNext]);
 
   if (!artwork) return null;
+
+  const isCommission =
+    artwork.collection.trim().toLowerCase() === "commissions";
 
   const arrowStyle = {
     position: "absolute" as const,
@@ -158,17 +163,6 @@ export default function ArtworkModal({
             ×
           </button>
 
-          <p
-            className={css({
-              color: "#91475B",
-              fontSize: "11px",
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
-            })}
-          >
-            Original artwork
-          </p>
-
           <h2
             className={css({
               color: "#2D4620",
@@ -180,6 +174,17 @@ export default function ArtworkModal({
             {artwork.title}
           </h2>
 
+          <p
+            className={css({
+              color: "#91475B",
+              fontSize: "12px",
+              lineHeight: "1.5",
+              margin: "-12px 0 0",
+            })}
+          >
+            {artwork.medium} · {artwork.size}
+          </p>
+
           <div
             className={css({
               width: "40px",
@@ -187,14 +192,6 @@ export default function ArtworkModal({
               backgroundColor: "#B89291",
             })}
           />
-
-          <p className={css({ color: "#2D4620", fontSize: "14px" })}>
-            {artwork.medium}
-          </p>
-
-          <p className={css({ color: "#2D4620", fontSize: "14px" })}>
-            {artwork.size}
-          </p>
 
           <p
             className={css({
@@ -206,6 +203,40 @@ export default function ArtworkModal({
           >
             {artwork.description}
           </p>
+
+          {!isCommission && (
+            <div
+              className={css({
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+                color: "#2D4620",
+                fontSize: "14px",
+              })}
+            >
+              <p className={css({ margin: 0 })}>
+                <strong>Collection:</strong> {artwork.collection}
+              </p>
+              <p className={css({ margin: 0 })}>
+                <strong>Status:</strong> {artwork.status}
+              </p>
+              <p className={css({ margin: 0 })}>
+                <strong>Price:</strong>{" "}
+                {artwork.status === "Sold" ||
+                artwork.status === "Private Collection"
+                  ? "Not for sale"
+                  : artwork.price}
+              </p>
+            </div>
+          )}
+
+          {!isCommission && artwork.status === "Available" && (
+            <ContactButton
+              label="Contact me"
+              subject={`Artwork enquiry: ${artwork.title}`}
+              message={`Hello Tina, I'm interested in "${artwork.title}" from the ${artwork.collection} collection. Could you please tell me more about it?`}
+            />
+          )}
         </div>
       </div>
 

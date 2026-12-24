@@ -7,10 +7,14 @@ import ContactModal from "./ContactModal";
 
 type ContactButtonProps = {
   label?: string;
+  subject?: string;
+  message?: string;
 };
 
 export default function ContactButton({
   label = "Contact me",
+  subject,
+  message,
 }: ContactButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -51,6 +55,8 @@ export default function ContactButton({
       <ContactModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
+        subject={subject}
+        message={message}
       />
     </>
   );

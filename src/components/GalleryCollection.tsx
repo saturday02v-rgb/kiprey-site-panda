@@ -8,7 +8,7 @@ import { css } from "../../styled-system/css";
 
 type AvailabilityFilter = "all" | "available";
 
-const preferredCollections = ["Nostalgia", "Free Spirit", "Wild Animals"];
+const preferredCollections = ["Free Spirit", "Nostalgia", "Wild Animals"];
 
 const activeFilterButtonStyle = css({
   padding: "10px 14px",

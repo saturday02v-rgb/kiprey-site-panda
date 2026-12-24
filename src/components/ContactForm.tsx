@@ -4,7 +4,15 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { css } from "../../styled-system/css";
 
-export default function ContactForm() {
+type ContactFormProps = {
+  subject?: string;
+  message?: string;
+};
+
+export default function ContactForm({
+  subject,
+  message,
+}: ContactFormProps) {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
@@ -147,6 +155,7 @@ export default function ContactForm() {
         <input
           type="text"
           name="subject"
+          defaultValue={subject}
           placeholder="What is your message about?"
           className={inputStyle}
         />
@@ -158,6 +167,7 @@ export default function ContactForm() {
           name="message"
           required
           rows={7}
+          defaultValue={message}
           placeholder="Tell me a little more..."
           className={css({
             width: "100%",

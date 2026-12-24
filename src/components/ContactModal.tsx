@@ -8,11 +8,15 @@ import ContactForm from "./ContactForm";
 type ContactModalProps = {
   isOpen: boolean;
   onClose: () => void;
+  subject?: string;
+  message?: string;
 };
 
 export default function ContactModal({
   isOpen,
   onClose,
+  subject,
+  message,
 }: ContactModalProps) {
   useEffect(() => {
     if (!isOpen) return;
@@ -38,6 +42,7 @@ export default function ContactModal({
 
   return (
     <div
+      data-contact-modal="true"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -118,7 +123,7 @@ export default function ContactModal({
           Let's talk!
         </h2>
 
-        <ContactForm />
+        <ContactForm subject={subject} message={message} />
       </div>
     </div>
   );
