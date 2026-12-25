@@ -2,8 +2,8 @@
 import Image from "next/image";
 import { Caveat, Quicksand } from "next/font/google";
 import { css } from "../../../styled-system/css";
-import Link from "next/link";
 import ContactButton from "../../components/ContactButton";
+import ActionLink from "../../components/ActionLink";
 
 const caveat = Caveat({
   subsets: ["latin"],
@@ -384,34 +384,13 @@ export default function About() {
   >
 <ContactButton label="Contact me" />
 
-    <Link
+    <ActionLink
       href="/cv.pdf"
       target="_blank"
-      className={css({
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: { base: "100%", sm: "240px" },
-        height: "68px",
-        boxSizing: "border-box",
-        background: "#FFFFFF",
-        border: "1px solid #91475B",
-        borderRadius: "3px",
-        color: "#91475B",
-        fontSize: "13px",
-        fontWeight: "500",
-        letterSpacing: "0.12em",
-        textTransform: "uppercase",
-        textDecoration: "none",
-        transition: "all 0.25s ease",
-        _hover: {
-          background: "#91475B",
-          color: "#FFFFFF",
-        },
-      })}
+      variant="outline"
     >
       Download CV
-    </Link>
+    </ActionLink>
   </div>
 </section>
 

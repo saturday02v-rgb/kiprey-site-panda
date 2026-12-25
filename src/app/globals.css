@@ -2,4 +2,9 @@
 html,
 body {
   background-color: #2D4620;
+  font-weight: 500;
+}
+
+button:not([aria-label^="View"]) {
+  border-radius: 9999px;
 }

@@ -2,13 +2,13 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Caveat } from "next/font/google";
 import { useState } from "react";
 import { css } from "../../styled-system/css";
 
 import ArtworkImage from "./ArtworkImage";
 import ArtworkModal from "./ArtworkModal";
+import ActionLink from "./ActionLink";
 import { artworks } from "../data/artworks";
 
 const caveat = Caveat({
@@ -192,30 +192,11 @@ export default function Hero() {
   and quiet stories of vulnerability, tenderness and resilience.
 </p>
 
-          <Link
+          <ActionLink
             href="/gallery"
-            className={css({
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "14px 28px",
-              marginTop: "8px",
-              backgroundColor: "#2D4620",
-              color: "#FFFFFF",
-              fontSize: "12px",
-              fontWeight: "600",
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              textDecoration: "none",
-              transition: "background-color 0.25s ease",
-              _hover: {
-                backgroundColor: "#B89291",
-                color: "#2D4620",
-              },
-            })}
           >
             Explore my work
-          </Link>
+          </ActionLink>
         </div>
       </section>
 
