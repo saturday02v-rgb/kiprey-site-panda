@@ -39,66 +39,85 @@ export default function CommissionWorks() {
 
       <div
         className={css({
-          display: "grid",
-          gridTemplateColumns: {
-            base: "1fr",
-            sm: "repeat(2, 1fr)",
-            lg: "repeat(3, 1fr)",
-          },
-          gap: "36px 24px",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          gap: "12px 8px",
         })}
       >
-        {commissionWorks.map((work, index) => (
-          <article key={work.id}>
-            <button
-              type="button"
-              onClick={() => setSelectedIndex(index)}
-              aria-label={`View ${work.title}`}
-              className={css({
-                position: "relative",
-                display: "block",
-                width: "100%",
-                aspectRatio: "3 / 4",
-                overflow: "hidden",
-                backgroundColor: "#F2F2F2",
-                border: "none",
-                borderRadius: "16px",
-                padding: 0,
-                cursor: "pointer",
-              })}
-            >
-              <ArtworkImage
-                artwork={work}
-                mode="cover"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className={css({
-                  transition: "transform 0.5s ease",
-                  _hover: { transform: "scale(1.05)" },
-                })}
-              />
-            </button>
+        {commissionWorks.map((work, index) => {
+          const isPartialTabletRow =
+            commissionWorks.length % 2 !== 0 &&
+            index >= commissionWorks.length - 1;
+          const isPartialDesktopRow =
+            commissionWorks.length % 3 !== 0 &&
+            index >= commissionWorks.length - (commissionWorks.length % 3);
 
-            <h3
+          return (
+            <article
+              key={work.id}
               className={css({
-                color: "#2D4620",
-                fontSize: "17px",
-                fontWeight: "500",
-                marginTop: "16px",
+                flex: {
+                  base: "0 1 100%",
+                  sm: isPartialTabletRow
+                    ? "0 1 calc(75% - 6px)"
+                    : "0 1 calc((100% - 8px) / 2)",
+                  lg: isPartialDesktopRow
+                    ? "0 1 calc((100% - 16px) / 2)"
+                    : "0 1 calc((100% - 16px) / 3)",
+                },
               })}
             >
-              {work.title}
-            </h3>
-            <p
-              className={css({
-                color: "#73764F",
-                fontSize: "13px",
-                marginTop: "5px",
-              })}
-            >
-              {work.medium} · {work.size}
-            </p>
-          </article>
-        ))}
+              <button
+                type="button"
+                onClick={() => setSelectedIndex(index)}
+                aria-label={`View ${work.title}`}
+                className={css({
+                  position: "relative",
+                  display: "block",
+                  width: "100%",
+                  aspectRatio: "3 / 4",
+                  overflow: "hidden",
+                  backgroundColor: "#F2F2F2",
+                  border: "none",
+                  borderRadius: "4px",
+                  padding: 0,
+                  cursor: "pointer",
+                })}
+              >
+                <ArtworkImage
+                  artwork={work}
+                  mode="cover"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className={css({
+                    transition: "transform 0.5s ease",
+                    _hover: { transform: "scale(1.05)" },
+                  })}
+                />
+              </button>
+
+              <h3
+                className={css({
+                  color: "#2D4620",
+                  fontSize: "17px",
+                  fontWeight: "500",
+                  marginTop: "16px",
+                })}
+              >
+                {work.title}
+              </h3>
+              <p
+                className={css({
+                  color: "#73764F",
+                  fontSize: "13px",
+                  marginTop: "5px",
+                })}
+              >
+                {work.medium} · {work.size}
+              </p>
+            </article>
+          );
+        })}
       </div>
 
       <ArtworkModal

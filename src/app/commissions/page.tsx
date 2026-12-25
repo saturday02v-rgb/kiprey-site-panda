@@ -14,24 +14,6 @@ const titleStyle = `${caveat.className} ${css({
   margin: 0,
 })}`;
 
-const eyebrowStyle = css({
-  fontSize: "11px",
-  fontWeight: "600",
-  letterSpacing: "0.18em",
-  textTransform: "uppercase",
-  color: "#73764F",
-  margin: 0,
-  whiteSpace: "nowrap",
-});
-
-const dividerStyle = css({
-  flex: "1",
-  minWidth: "20px",
-  height: "1px",
-  backgroundColor: "#2D4620",
-  opacity: 0.7,
-});
-
 const paragraphStyle = css({
   fontSize: "16px",
   lineHeight: "1.65",
@@ -58,19 +40,6 @@ export default function Commissions() {
     >
       <div className={css({ maxWidth: "1320px", margin: "0 auto" })}>
         <section className={css({ marginBottom: { base: "90px", lg: "120px" } })}>
-          <div
-            className={css({
-              display: "flex",
-              alignItems: "center",
-              gap: "24px",
-              width: "100%",
-              marginBottom: "28px",
-            })}
-          >
-            <p className={eyebrowStyle}>03 / Made for you</p>
-            <div className={dividerStyle} />
-          </div>
-
           <h1 className={css({ margin: 0, marginBottom: { base: "36px", lg: "55px" } })}>
             <span className={titleStyle}>Commissions</span>
           </h1>

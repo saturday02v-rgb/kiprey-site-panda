@@ -25,24 +25,6 @@ const paragraphStyle = css({
   margin: "0 0 22px",
 });
 
-const eyebrowStyle = css({
-  fontSize: "11px",
-  fontWeight: "600",
-  letterSpacing: "0.18em",
-  textTransform: "uppercase",
-  color: "#73764F",
-  margin: 0,
-  whiteSpace: "nowrap",
-});
-
-const dividerStyle = css({
-  flex: "1",
-  minWidth: "20px",
-  height: "1px",
-  backgroundColor: "#2D4620",
-  opacity: 0.7,
-});
-
 const imageStyle = css({
   position: "relative",
   width: "100%",
@@ -77,20 +59,6 @@ export default function About() {
             },
           })}
         >
-          {/* Section label and divider */}
-          <div
-            className={css({
-              display: "flex",
-              alignItems: "center",
-              gap: "24px",
-              width: "100%",
-              marginBottom: "28px",
-            })}
-          >
-            <p className={eyebrowStyle}>01 / The story</p>
-            <div className={dividerStyle} />
-          </div>
-
           <h1
             className={css({
               ...css.raw({}),
@@ -189,20 +157,6 @@ export default function About() {
             },
           })}
         >
-          {/* Section label and divider — reversed */}
-          <div
-            className={css({
-              display: "flex",
-              alignItems: "center",
-              gap: "24px",
-              width: "100%",
-              marginBottom: "28px",
-            })}
-          >
-            <div className={dividerStyle} />
-            <p className={eyebrowStyle}>02 / The journey</p>
-          </div>
-
           <h2
             className={css({
               textAlign: "right",
@@ -293,20 +247,6 @@ export default function About() {
 
         {/* MY ART */}
         <section>
-          {/* Section label and divider */}
-          <div
-            className={css({
-              display: "flex",
-              alignItems: "center",
-              gap: "24px",
-              width: "100%",
-              marginBottom: "28px",
-            })}
-          >
-            <p className={eyebrowStyle}>03 / Artistic vision</p>
-            <div className={dividerStyle} />
-          </div>
-
           <h2
             className={css({
               margin: 0,

@@ -11,34 +11,34 @@ type AvailabilityFilter = "all" | "available";
 const preferredCollections = ["Free Spirit", "Nostalgia", "Wild Animals"];
 
 const activeFilterButtonStyle = css({
-  padding: "10px 14px",
+  padding: "7.5px 10.5px",
   border: "1px solid transparent",
-  borderRadius: "3px",
+  borderRadius: "2.25px",
   backgroundColor: "#91475B",
   color: "#FFFFFF",
-  fontSize: "12px",
+  fontSize: "9px",
   fontWeight: "500",
-  letterSpacing: "0.12em",
+  letterSpacing: "0.09em",
   textTransform: "uppercase",
   cursor: "pointer",
   _hover: { color: "#FFFFFF", backgroundColor: "#91475B" },
-  _focusVisible: { outline: "2px solid #B89291", outlineOffset: "3px" },
+  _focusVisible: { outline: "1.5px solid #B89291", outlineOffset: "2.25px" },
 });
 
 const inactiveFilterButtonStyle = css({
-  padding: "10px 14px",
+  padding: "7.5px 10.5px",
   border: "1px solid transparent",
-  borderRadius: "3px",
+  borderRadius: "2.25px",
   backgroundColor: "transparent",
   color: "#414141",
-  fontSize: "12px",
+  fontSize: "9px",
   fontWeight: "500",
-  letterSpacing: "0.12em",
+  letterSpacing: "0.09em",
   textTransform: "uppercase",
   cursor: "pointer",
   transition: "color 0.15s ease",
   _hover: { color: "#B89291" },
-  _focusVisible: { outline: "2px solid #B89291", outlineOffset: "3px" },
+  _focusVisible: { outline: "1.5px solid #B89291", outlineOffset: "2.25px" },
 });
 
 export default function GalleryCollection() {
@@ -72,7 +72,7 @@ export default function GalleryCollection() {
           display: "flex",
           justifyContent: "flex-start",
           alignItems: "center",
-          gap: "8px",
+          gap: "6px",
           marginBottom: "48px",
         })}
         role="group"
@@ -93,7 +93,10 @@ export default function GalleryCollection() {
         >
           All Paintings
         </button>
-        <span aria-hidden="true" className={css({ color: "#B89291" })}>
+        <span
+          aria-hidden="true"
+          className={css({ color: "#B89291", fontSize: "12px" })}
+        >
           |
         </span>
         <button
@@ -132,6 +135,7 @@ export default function GalleryCollection() {
                   color: "#2D4620",
                   fontSize: "28px",
                   fontWeight: "400",
+                  textAlign: "center",
                   margin: "0 0 32px",
                 })}
               >
@@ -140,22 +144,39 @@ export default function GalleryCollection() {
 
               <div
                 className={css({
-                  display: "grid",
-                  gridTemplateColumns: {
-                    base: "1fr",
-                    sm: "repeat(2, 1fr)",
-                    lg: "repeat(3, 1fr)",
-                  },
-                  gap: "36px 24px",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "center",
+                  gap: "12px 8px",
                 })}
               >
-                {group.works.map((work) => {
+                {group.works.map((work, groupIndex) => {
                   const index = visibleWorks.findIndex(
                     (visibleWork) => visibleWork.id === work.id,
                   );
+                  const isPartialTabletRow =
+                    group.works.length % 2 !== 0 &&
+                    groupIndex >= group.works.length - 1;
+                  const isPartialDesktopRow =
+                    group.works.length % 3 !== 0 &&
+                    groupIndex >=
+                      group.works.length - (group.works.length % 3);
 
                   return (
-                    <article key={work.id}>
+                    <article
+                      key={work.id}
+                      className={css({
+                        flex: {
+                          base: "0 1 100%",
+                          sm: isPartialTabletRow
+                            ? "0 1 calc(75% - 6px)"
+                            : "0 1 calc((100% - 8px) / 2)",
+                          lg: isPartialDesktopRow
+                            ? "0 1 calc((100% - 16px) / 2)"
+                            : "0 1 calc((100% - 16px) / 3)",
+                        },
+                      })}
+                    >
                       <button
                         type="button"
                         onClick={() => setSelectedIndex(index)}
@@ -168,7 +189,7 @@ export default function GalleryCollection() {
                           overflow: "hidden",
                           backgroundColor: "#F2F2F2",
                           border: "none",
-                          borderRadius: "16px",
+                          borderRadius: "4px",
                           padding: 0,
                           cursor: "pointer",
                         })}
