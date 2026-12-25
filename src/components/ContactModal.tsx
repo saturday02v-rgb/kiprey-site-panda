@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { css } from "../../styled-system/css";
 import ContactForm from "./ContactForm";
 
@@ -40,7 +41,7 @@ export default function ContactModal({
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div
       data-contact-modal="true"
       onMouseDown={(event) => {
@@ -55,6 +56,9 @@ export default function ContactModal({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        boxSizing: "border-box",
+        width: "100vw",
+        height: "100dvh",
         padding: "24px",
         backgroundColor: "rgba(0, 0, 0, 0.55)",
       })}
@@ -67,7 +71,7 @@ export default function ContactModal({
           position: "relative",
           width: "100%",
           maxWidth: "760px",
-          maxHeight: "90vh",
+          maxHeight: "calc(100dvh - 48px)",
           overflowY: "auto",
           boxSizing: "border-box",
           padding: {
@@ -125,6 +129,7 @@ export default function ContactModal({
 
         <ContactForm subject={subject} message={message} />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

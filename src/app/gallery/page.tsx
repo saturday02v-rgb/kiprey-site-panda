@@ -18,7 +18,7 @@ export default function Gallery() {
     <main
       className={css({
         backgroundColor: "#FFFFFF",
-        padding: { base: "70px 6%", lg: "120px 8%" },
+        padding: { base: "70px 6% 0", lg: "120px 8% 0" },
       })}
     >
       <div className={css({ maxWidth: "1320px", margin: "0 auto" })}>

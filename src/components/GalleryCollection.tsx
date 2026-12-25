@@ -11,14 +11,14 @@ type AvailabilityFilter = "all" | "available";
 const preferredCollections = ["Free Spirit", "Nostalgia", "Wild Animals"];
 
 const activeFilterButtonStyle = css({
-  padding: "7.5px 10.5px",
+  padding: "9px 12px",
   border: "1px solid transparent",
-  borderRadius: "2.25px",
+  borderRadius: "9999px",
   backgroundColor: "#91475B",
   color: "#FFFFFF",
-  fontSize: "9px",
+  fontSize: "11px",
   fontWeight: "500",
-  letterSpacing: "0.09em",
+  letterSpacing: "0.1em",
   textTransform: "uppercase",
   cursor: "pointer",
   _hover: { color: "#FFFFFF", backgroundColor: "#91475B" },
@@ -26,14 +26,14 @@ const activeFilterButtonStyle = css({
 });
 
 const inactiveFilterButtonStyle = css({
-  padding: "7.5px 10.5px",
+  padding: "9px 12px",
   border: "1px solid transparent",
-  borderRadius: "2.25px",
+  borderRadius: "9999px",
   backgroundColor: "transparent",
   color: "#414141",
-  fontSize: "9px",
+  fontSize: "11px",
   fontWeight: "500",
-  letterSpacing: "0.09em",
+  letterSpacing: "0.1em",
   textTransform: "uppercase",
   cursor: "pointer",
   transition: "color 0.15s ease",
@@ -72,6 +72,7 @@ export default function GalleryCollection() {
           display: "flex",
           justifyContent: "flex-start",
           alignItems: "center",
+          flexWrap: "wrap",
           gap: "6px",
           marginBottom: "48px",
         })}
@@ -121,13 +122,33 @@ export default function GalleryCollection() {
           className={css({
             display: "flex",
             flexDirection: "column",
-            gap: { base: "64px", lg: "80px" },
+            gap: 0,
           })}
         >
-          {groups.map((group) => (
+          {groups.map((group, groupIndex) => (
             <section
               key={group.name}
               aria-labelledby={`gallery-${group.name.toLowerCase().replace(/\s+/g, "-")}`}
+              className={css({
+                position: "relative",
+                isolation: "isolate",
+                padding: { base: "20px 0", lg: "28px 0" },
+                ...(groupIndex % 2 === 1
+                  ? {
+                      _before: {
+                        content: '""',
+                        position: "absolute",
+                        top: 0,
+                        bottom: 0,
+                        left: "50%",
+                        transform: "translateX(-50%)",
+                        width: "100vw",
+                        backgroundColor: "#F2F0EB",
+                        zIndex: -1,
+                      },
+                    }
+                  : {}),
+              })}
             >
               <h2
                 id={`gallery-${group.name.toLowerCase().replace(/\s+/g, "-")}`}

@@ -9,6 +9,7 @@ import { css } from "../../styled-system/css";
 import ArtworkImage from "./ArtworkImage";
 import ArtworkModal from "./ArtworkModal";
 import ActionLink from "./ActionLink";
+import ContactButton from "./ContactButton";
 import { artworks } from "../data/artworks";
 
 const caveat = Caveat({
@@ -192,11 +193,19 @@ export default function Hero() {
   and quiet stories of vulnerability, tenderness and resilience.
 </p>
 
-          <ActionLink
-            href="/gallery"
+          <div
+            className={css({
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "12px",
+              marginTop: "8px",
+            })}
           >
-            Explore my work
-          </ActionLink>
+            <ActionLink href="/gallery">
+              Explore my work
+            </ActionLink>
+            <ContactButton variant="light-outline" />
+          </div>
         </div>
       </section>
 

@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { css } from "../../styled-system/css";
+import { ctaButtonStyle } from "./ctaButtonStyle";
 
 type ContactFormProps = {
   subject?: string;
@@ -225,11 +226,10 @@ export default function ContactForm({
           }}
           className={css({
             alignSelf: "flex-start",
-            minWidth: "190px",
-            minHeight: "48px",
+            ...ctaButtonStyle,
             padding: "0 20px",
             border: "1px solid #D8D8D0",
-            borderRadius: "3px",
+            borderRadius: "9999px",
             background: "#FFFFFF",
             color: "#414141",
             fontSize: "13px",
@@ -295,15 +295,13 @@ export default function ContactForm({
         disabled={status === "sending"}
         className={css({
           alignSelf: "flex-start",
-          width: { base: "100%", sm: "240px" },
-          height: "68px",
-          boxSizing: "border-box",
+          ...ctaButtonStyle,
           padding: "0 24px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           border: "none",
-          borderRadius: "3px",
+          borderRadius: "9999px",
           backgroundImage:
             "linear-gradient(rgba(45, 70, 32, 0.30), rgba(45, 70, 32, 0.30)), url('/images/button-background.webp')",
           backgroundSize: "cover",
