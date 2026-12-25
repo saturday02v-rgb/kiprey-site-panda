@@ -1,6 +1,6 @@
 
 import Image from "next/image";
-import { Caveat } from "next/font/google";
+import { Caveat, Quicksand } from "next/font/google";
 import { css } from "../../../styled-system/css";
 import Link from "next/link";
 import ContactButton from "../../components/ContactButton";
@@ -8,6 +8,10 @@ import ContactButton from "../../components/ContactButton";
 const caveat = Caveat({
   subsets: ["latin"],
   weight: "400",
+});
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  weight: "500",
 });
 
 const titleStyle = `${caveat.className} ${css({
@@ -18,16 +22,16 @@ const titleStyle = `${caveat.className} ${css({
   margin: 0,
 })}`;
 
-const paragraphStyle = css({
-  fontSize: "16px",
+const paragraphStyle = `${quicksand.className} ${css({
+  fontSize: "18px",
   lineHeight: "1.5",
   color: "#414141",
   margin: "0 0 22px",
-});
+  textAlign: "center",
+})}`;
 
 const imageStyle = css({
   position: "relative",
-  width: "100%",
   overflow: "hidden",
   borderRadius: "3px",
   backgroundColor: "#F2F0EB",
@@ -75,26 +79,29 @@ export default function About() {
           <div
             className={css({
               display: "grid",
+              width: "100vw",
+              position: "relative",
+              left: "50%",
+              transform: "translateX(-50%)",
               gridTemplateColumns: {
                 base: "1fr",
-                lg: "1fr 2fr",
+                lg: "minmax(0, min(38vw, 520px)) 1fr",
               },
               gap: {
                 base: "36px",
-                lg: "50px",
+                lg: 0,
               },
-              alignItems: "start",
+              alignItems: "center",
             })}
           >
             {/* Portrait */}
             <div
               className={`${imageStyle} ${css({
                 aspectRatio: "4 / 5",
-                width: "100%",
-                maxWidth: "300px",
+                width: { base: "100vw", lg: "100%" },
                 justifySelf: {
                   base: "start",
-                  lg: "end",
+                  lg: "start",
                 },
               })}`}
             >
@@ -114,11 +121,8 @@ export default function About() {
                   base: "0",
                   lg: "0px",
                 },
-                justifySelf: "start",
-                width: {
-                  base: "100%",
-                  lg: "60%",
-                },
+                justifySelf: "center",
+                width: { base: "100%", lg: "85%" },
                 textAlign: "left",
               })}
             >
@@ -151,9 +155,23 @@ export default function About() {
         {/* CREATIVITY */}
         <section
           className={css({
+            position: "relative",
+            isolation: "isolate",
+            padding: { base: "32px 0", lg: "48px 0" },
             marginBottom: {
               base: "110px",
               lg: "80px",
+            },
+            _before: {
+              content: '""',
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "100vw",
+              backgroundColor: "#F2F0EB",
+              zIndex: -1,
             },
           })}
         >
@@ -173,13 +191,17 @@ export default function About() {
           <div
             className={css({
               display: "grid",
+              width: "100vw",
+              position: "relative",
+              left: "50%",
+              transform: "translateX(-50%)",
               gridTemplateColumns: {
                 base: "1fr",
-                lg: "2fr 1fr",
+                lg: "1fr minmax(0, min(38vw, 520px))",
               },
               gap: {
                 base: "36px",
-                lg: "50px",
+                lg: 0,
               },
               alignItems: "center",
             })}
@@ -190,11 +212,8 @@ export default function About() {
                   base: "0",
                   lg: "0px",
                 },
-                justifySelf: "end",
-                width: {
-                  base: "100%",
-                  lg: "60%",
-                },
+                justifySelf: "center",
+                width: { base: "100%", lg: "85%" },
                 textAlign: "left",
               })}
             >
@@ -226,11 +245,10 @@ export default function About() {
             <div
               className={`${imageStyle} ${css({
                 aspectRatio: "4 / 5",
-                width: "100%",
-                maxWidth: "270px",
+                width: { base: "100vw", lg: "100%" },
                 justifySelf: {
-                  base: "start",
-                  lg: "start",
+                  base: "end",
+                  lg: "end",
                 },
               })}`}
             >
@@ -262,13 +280,17 @@ export default function About() {
           <div
             className={css({
               display: "grid",
+              width: "100vw",
+              position: "relative",
+              left: "50%",
+              transform: "translateX(-50%)",
               gridTemplateColumns: {
                 base: "1fr",
-                lg: "1fr 2fr",
+                lg: "minmax(0, min(38vw, 520px)) 1fr",
               },
               gap: {
                 base: "36px",
-                lg: "50px",
+                lg: 0,
               },
               alignItems: "center",
             })}
@@ -276,6 +298,11 @@ export default function About() {
             <div
               className={`${imageStyle} ${css({
                 aspectRatio: "4 / 5",
+                width: { base: "100vw", lg: "100%" },
+                justifySelf: {
+                  base: "start",
+                  lg: "start",
+                },
               })}`}
             >
               <Image
@@ -293,11 +320,8 @@ export default function About() {
                   base: "0",
                   lg: "0px",
                 },
-                justifySelf: "start",
-                width: {
-                  base: "100%",
-                  lg: "60%",
-                },
+                justifySelf: "center",
+                width: { base: "100%", lg: "85%" },
                 textAlign: "left",
               })}
             >
