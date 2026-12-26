@@ -5,6 +5,7 @@ import ArtworkImage from "./ArtworkImage";
 import ArtworkModal from "./ArtworkModal";
 import { artworks } from "../data/artworks";
 import { css } from "../../styled-system/css";
+import NewsletterSignup from "./NewsletterSignup";
 
 type AvailabilityFilter = "all" | "available";
 
@@ -263,6 +264,10 @@ export default function GalleryCollection() {
           There are no available paintings in the gallery at the moment.
         </p>
       )}
+
+      <NewsletterSignup
+        tone={groups.length > 0 && (groups.length - 1) % 2 === 1 ? "white" : "beige"}
+      />
 
       <ArtworkModal
         artwork={selectedWork}

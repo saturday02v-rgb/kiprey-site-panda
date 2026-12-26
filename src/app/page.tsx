@@ -23,12 +23,14 @@ export default function Home() {
 
 import Hero from "../components/Hero";
 import SelectedWorks from "../components/SelectedWorks";
+import NewsletterSignup from "../components/NewsletterSignup";
 
 export default function Home() {
   return (
     <main>
       <Hero />
       <SelectedWorks />
+      <NewsletterSignup />
     </main>
   );
 }

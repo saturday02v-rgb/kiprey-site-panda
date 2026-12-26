@@ -4,6 +4,7 @@ import { Caveat, Quicksand } from "next/font/google";
 import { css } from "../../../styled-system/css";
 import ContactButton from "../../components/ContactButton";
 import ActionLink from "../../components/ActionLink";
+import NewsletterSignup from "../../components/NewsletterSignup";
 
 const caveat = Caveat({
   subsets: ["latin"],
@@ -43,8 +44,8 @@ export default function About() {
       className={css({
         backgroundColor: "#FFFFFF",
         padding: {
-          base: "70px 6%",
-          lg: "120px 8%",
+          base: "70px 6% 0",
+          lg: "120px 8% 0",
         },
       })}
     >
@@ -368,7 +369,7 @@ export default function About() {
     gap: "36px",
     width: "100%",
     marginTop: "70px",
-    marginBottom: "0px",
+    marginBottom: { base: "48px", lg: "64px" },
   })}
 >
 
@@ -393,6 +394,8 @@ export default function About() {
     </ActionLink>
   </div>
 </section>
+
+      <NewsletterSignup />
 
     </main>
   );
