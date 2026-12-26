@@ -1,5 +1,6 @@
 
 import { css } from "../../styled-system/css";
+import Link from "next/link";
 
 const socialLinks = [
   {
@@ -62,17 +63,33 @@ export default function Footer() {
         className={css({
           borderTop: "0.5px solid #637556",
           paddingTop: "20px",
-          textAlign: "center",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "16px",
+          width: "100%",
         })}
       >
         <p
           className={css({
             fontSize: "11px",
             color: "#fcfcfc",
+            margin: 0,
           })}
         >
           © 2026 Tina Kiprey. All rights reserved.
         </p>
+        <Link
+          href="/privacy-policy"
+          className={css({
+            color: "#f5f0e8",
+            fontSize: "11px",
+            textDecoration: "none",
+            _hover: { color: "#e3ccd5", textDecoration: "underline" },
+          })}
+        >
+          Privacy Policy
+        </Link>
       </div>
     </footer>
   );
