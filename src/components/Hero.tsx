@@ -4,6 +4,7 @@
 import Image from "next/image";
 import { Caveat } from "next/font/google";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { css } from "../../styled-system/css";
 
 import ArtworkImage from "./ArtworkImage";
@@ -18,6 +19,7 @@ const caveat = Caveat({
 });
 
 export default function Hero() {
+  const router = useRouter();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const heroArtworkIndex = artworks.findIndex(
@@ -48,11 +50,18 @@ export default function Hero() {
       <section
         className={css({
           position: "relative",
+          isolation: "isolate",
           width: "100%",
-          height: "100svh",
-          minHeight: "600px",
+          height: { base: "auto", lg: "100svh" },
+          minHeight: { base: "100svh", lg: "600px" },
           overflow: "hidden",
           backgroundColor: "#35472C",
+          boxSizing: "border-box",
+          display: { base: "flex", lg: "block" },
+          flexDirection: { base: "column", lg: "row" },
+          alignItems: { base: "center", lg: "stretch" },
+          gap: { base: "18px", lg: 0 },
+          padding: { base: "104px 6% 36px", lg: 0 },
         })}
       >
         {/* Blurred background */}
@@ -69,26 +78,34 @@ export default function Hero() {
             transform: "scale(1.4)",
             transformOrigin: "left top",
             opacity: 0.8,
+            zIndex: 0,
           }}
         />
 
         {/* Foreground painting */}
         <div
           className={css({
-            position: "absolute",
-            top: "100px",
-            right: "1%",
-            width: "55%",
-            height: "80%",
+            position: { base: "relative", lg: "absolute" },
+            top: { base: "auto", lg: "100px" },
+            right: { base: "auto", lg: "1%" },
+            width: { base: "100%", lg: "55%" },
+            height: { base: "auto", lg: "80%" },
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
+            order: { base: 2, lg: 0 },
+            zIndex: 1,
           })}
         >
           <button
             type="button"
             onClick={() => {
               if (heroArtworkIndex !== -1) {
+                if (window.matchMedia("(max-width: 767px)").matches) {
+                  router.push(`/artwork/${artworks[heroArtworkIndex].id}`);
+                  return;
+                }
+
                 setSelectedIndex(heroArtworkIndex);
               }
             }}
@@ -97,7 +114,7 @@ export default function Hero() {
             className={css({
               position: "relative",
               display: "block",
-              width: "min(100%, 80%)",
+              width: { base: "min(68vw, 280px)", lg: "min(100%, 80%)" },
               aspectRatio: "1 / 1",
               overflow: "hidden",
               backgroundColor: "transparent",
@@ -126,28 +143,34 @@ export default function Hero() {
         {/* Text content */}
         <div
           className={css({
-            position: "absolute",
+            position: { base: "static", lg: "absolute" },
             zIndex: 2,
-            left: "6%",
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: "36%",
-            maxWidth: "520px",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: "24px",
+            left: { base: "auto", lg: "6%" },
+            top: { base: "auto", lg: "50%" },
+            transform: { base: "none", lg: "translateY(-50%)" },
+            width: { base: "100%", lg: "36%" },
+            maxWidth: { base: "none", lg: "520px" },
+            display: { base: "contents", lg: "flex" },
+            flexDirection: { base: "column", lg: "column" },
+            alignItems: { base: "center", lg: "flex-start" },
+            justifyContent: { base: "center", lg: "flex-start" },
+            gap: { base: "0", lg: "24px" },
           })}
         >
 <div
   className={css({
     position: "relative",
     width: "max-content",
+    display: { base: "flex", lg: "block" },
+    flexDirection: "column",
+    alignItems: "flex-end",
+    order: { base: 1, lg: 0 },
+    zIndex: 1,
   })}
 >
   <h1
     className={`${caveat.className} ${css({
-      fontSize: "clamp(80px, 9vw, 130px)",
+      fontSize: { base: "clamp(64px, 15vw, 88px)", lg: "clamp(80px, 9vw, 130px)" },
       fontWeight: "400",
       lineHeight: "0.95",
       color: "#B89291",
@@ -160,10 +183,10 @@ export default function Hero() {
 
   <p
     className={css({
-      position: "absolute",
-      left: "60%",
-      width: "38%",
-      top: "88%",
+      position: { base: "static", lg: "absolute" },
+      left: { base: "auto", lg: "60%" },
+      width: { base: "auto", lg: "38%" },
+      top: { base: "auto", lg: "88%" },
       textAlign: "center",
       fontSize: "12px",
       fontWeight: "500",
@@ -172,6 +195,7 @@ export default function Hero() {
       color: "#B89291",
       textTransform: "uppercase",
       margin: 0,
+      marginTop: { base: "-2px", lg: 0 },
       whiteSpace: "nowrap",
     })}
   >
@@ -181,11 +205,17 @@ export default function Hero() {
 
 <p
   className={css({
-    fontSize: "clamp(14px, 1.3vw, 16px)",
+    fontSize: { base: "16px", lg: "clamp(14px, 1.3vw, 16px)" },
     fontWeight: "400",
     lineHeight: "1.7",
     color: "#FFFFFF",
     margin: 0,
+    width: { base: "100%", lg: "auto" },
+    maxWidth: { base: "36ch", lg: "none" },
+    textAlign: { base: "center", lg: "left" },
+    order: { base: 3, lg: 0 },
+    position: "relative",
+    zIndex: 1,
   })}
 >
   I’m drawn to the contrasts and unexpected sides of life — domestic
@@ -196,9 +226,15 @@ export default function Hero() {
           <div
             className={css({
               display: "flex",
-              flexWrap: "wrap",
+              flexDirection: { base: "column", lg: "row" },
+              flexWrap: { base: "nowrap", lg: "wrap" },
               gap: "12px",
               marginTop: "8px",
+              alignItems: "center",
+              justifyContent: { base: "center", lg: "flex-start" },
+              order: { base: 4, lg: 0 },
+              position: "relative",
+              zIndex: 1,
             })}
           >
             <ActionLink href="/gallery">

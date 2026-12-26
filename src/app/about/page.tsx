@@ -123,7 +123,7 @@ export default function About() {
                   lg: "0px",
                 },
                 justifySelf: "center",
-                width: { base: "100%", lg: "85%" },
+                width: { base: "min(82vw, 560px)", lg: "min(72%, 720px)" },
                 textAlign: "left",
               })}
             >
@@ -214,7 +214,7 @@ export default function About() {
                   lg: "0px",
                 },
                 justifySelf: "center",
-                width: { base: "100%", lg: "85%" },
+                width: { base: "min(82vw, 560px)", lg: "min(72%, 720px)" },
                 textAlign: "left",
               })}
             >
@@ -322,7 +322,7 @@ export default function About() {
                   lg: "0px",
                 },
                 justifySelf: "center",
-                width: { base: "100%", lg: "85%" },
+                width: { base: "min(82vw, 560px)", lg: "min(72%, 720px)" },
                 textAlign: "left",
               })}
             >

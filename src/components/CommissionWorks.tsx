@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import ArtworkImage from "./ArtworkImage";
 import ArtworkModal from "./ArtworkModal";
 import { artworks } from "../data/artworks";
@@ -11,6 +12,7 @@ const commissionWorks = artworks.filter(
 );
 
 export default function CommissionWorks() {
+  const router = useRouter();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const selectedWork =
     selectedIndex === null ? null : commissionWorks[selectedIndex];
@@ -70,7 +72,14 @@ export default function CommissionWorks() {
             >
               <button
                 type="button"
-                onClick={() => setSelectedIndex(index)}
+                onClick={() => {
+                  if (window.matchMedia("(max-width: 767px)").matches) {
+                    router.push(`/artwork/${work.id}`);
+                    return;
+                  }
+
+                  setSelectedIndex(index);
+                }}
                 aria-label={`View ${work.title}`}
                 className={css({
                   position: "relative",

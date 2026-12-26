@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import ArtworkImage from "./ArtworkImage";
 import ArtworkModal from "./ArtworkModal";
 import { artworks } from "../data/artworks";
@@ -43,6 +44,7 @@ const inactiveFilterButtonStyle = css({
 });
 
 export default function GalleryCollection() {
+  const router = useRouter();
   const [filter, setFilter] = useState<AvailabilityFilter>("all");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
@@ -201,7 +203,14 @@ export default function GalleryCollection() {
                     >
                       <button
                         type="button"
-                        onClick={() => setSelectedIndex(index)}
+                          onClick={() => {
+                            if (window.matchMedia("(max-width: 767px)").matches) {
+                              router.push(`/artwork/${work.id}`);
+                              return;
+                            }
+
+                            setSelectedIndex(index);
+                          }}
                         aria-label={`View ${work.title}`}
                         className={css({
                           position: "relative",

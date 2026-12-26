@@ -3,6 +3,7 @@
 
 import ArtworkImage from "./ArtworkImage";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { css } from "../../styled-system/css";
 import { artworks } from "../data/artworks";
@@ -22,6 +23,7 @@ const selectedWorkIds = [
   );
 
 export default function SelectedWorks() {
+  const router = useRouter();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const selectedWork =
@@ -102,7 +104,14 @@ export default function SelectedWorks() {
             >
               <button
                 type="button"
-                onClick={() => setSelectedIndex(index)}
+                onClick={() => {
+                  if (window.matchMedia("(max-width: 767px)").matches) {
+                    router.push(`/artwork/${work.id}`);
+                    return;
+                  }
+
+                  setSelectedIndex(index);
+                }}
                 aria-label={`View ${work.title}`}
                 className={css({
                   position: "relative",
