@@ -17,10 +17,12 @@ const trackingUrl =
 
 type NewsletterSignupProps = {
   tone?: "beige" | "white";
+  layout?: "standard" | "hero";
 };
 
 export default function NewsletterSignup({
   tone = "beige",
+  layout = "standard",
 }: NewsletterSignupProps) {
   useEffect(() => {
     const showSuccessMessage = () => {
@@ -47,7 +49,7 @@ export default function NewsletterSignup({
 
   return (
     <section
-      className={`${styles.section} ${tone === "white" ? styles.white : ""}`}
+      className={`${styles.section} ${tone === "white" ? styles.white : ""} ${layout === "hero" ? styles.hero : ""}`}
       aria-labelledby="newsletter-title"
     >
       <div

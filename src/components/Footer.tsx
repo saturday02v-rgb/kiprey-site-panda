@@ -15,6 +15,10 @@ const socialLinks = [
     label: "Email",
     href: "mailto:YOUR_EMAIL@example.com",
   },
+  {
+    label: "Subscribe",
+    href: "/subscribe",
+  },
 ];
 
 export default function Footer() {
@@ -40,8 +44,8 @@ export default function Footer() {
           <a
             key={item.label}
             href={item.href}
-            target={item.label === "Email" ? undefined : "_blank"}
-            rel={item.label === "Email" ? undefined : "noopener noreferrer"}
+            target={item.href.startsWith("http") ? "_blank" : undefined}
+            rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
             className={css({
               fontSize: "12px",
               letterSpacing: "0.1em",

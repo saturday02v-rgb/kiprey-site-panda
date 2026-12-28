@@ -16,8 +16,9 @@ const navigation = [
 export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isSubscribe = pathname === "/subscribe";
 
-  const mainColor = isHome ? "#FFFFFF" : "#91475B";
+  const mainColor = isHome || isSubscribe ? "#FFFFFF" : "#91475B";
   const hoverColor = "#B89291";
 
   return (
@@ -56,7 +57,9 @@ export default function Header() {
             objectFit: "contain",
             filter: isHome
               ? "none"
-              : "brightness(0) saturate(100%) invert(30%) sepia(17%) saturate(1600%) hue-rotate(286deg) brightness(88%) contrast(88%)",
+              : isSubscribe
+                ? "brightness(0) invert(1)"
+                : "brightness(0) saturate(100%) invert(30%) sepia(17%) saturate(1600%) hue-rotate(286deg) brightness(88%) contrast(88%)",
             transition: "filter 0.2s ease",
           }}
         />

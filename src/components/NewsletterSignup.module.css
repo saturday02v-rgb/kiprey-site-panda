@@ -246,3 +246,89 @@
     grid-row: 3;
   }
 }
+
+.hero {
+  left: auto;
+  width: 100%;
+  transform: none;
+  padding: 0;
+  background: transparent;
+}
+
+.hero .mailerLite {
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.hero .mailerLite :global(.ml-form-embedBody) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero .mailerLite :global(.ml-form-embedContent h2),
+.hero .mailerLite :global(.ml-form-successContent h2) {
+  color: #b89291 !important;
+  font-size: clamp(34px, 4vw, 52px) !important;
+  line-height: 1.05 !important;
+}
+
+.hero .mailerLite :global(.ml-form-embedContent p),
+.hero .mailerLite :global(.ml-form-successContent p) {
+  color: #ffffff !important;
+  font-size: 16px !important;
+}
+
+.hero .mailerLite :global(.ml-block-form) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+}
+
+.hero .mailerLite :global(.ml-form-formContent) {
+  width: 100% !important;
+  max-width: 420px;
+}
+
+.hero .mailerLite :global(.ml-field-group input.form-control) {
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.hero .mailerLite :global(.ml-field-group input.form-control::placeholder) {
+  color: rgba(255, 255, 255, 0.85) !important;
+  opacity: 1;
+}
+
+.hero .mailerLite :global(.ml-form-embedPermissions) {
+  color: #ffffff !important;
+}
+
+.hero .mailerLite :global(.ml-form-embedPermissions p) {
+  color: #ffffff !important;
+}
+
+.hero .mailerLite :global(.ml-form-embedPermissions a) {
+  color: #f2dce4 !important;
+}
+
+.hero .mailerLite :global(.ml-form-embedSubmit) {
+  width: 210px !important;
+}
+
+@media (max-width: 639px) {
+  .hero .mailerLite :global(.ml-form-embedSubmit) {
+    width: 100% !important;
+    max-width: 420px;
+  }
+
+  .hero .mailerLite :global(.ml-form-embedSubmit button.primary) {
+    width: 100% !important;
+  }
+}
