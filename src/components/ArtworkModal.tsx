@@ -2,7 +2,6 @@
 "use client";
 
 import ArtworkImage from "./ArtworkImage";
-import ContactButton from "./ContactButton";
 import { useEffect } from "react";
 import { css } from "../../styled-system/css";
 import type { Artwork } from "../data/artworks";
@@ -217,25 +216,7 @@ export default function ArtworkModal({
               <p className={css({ margin: 0 })}>
                 <strong>Collection:</strong> {artwork.collection}
               </p>
-              <p className={css({ margin: 0 })}>
-                <strong>Status:</strong> {artwork.status}
-              </p>
-              <p className={css({ margin: 0 })}>
-                <strong>Price:</strong>{" "}
-                {artwork.status === "Sold" ||
-                artwork.status === "Private Collection"
-                  ? "Not for sale"
-                  : artwork.price}
-              </p>
             </div>
-          )}
-
-          {!isCommission && artwork.status === "Available" && (
-            <ContactButton
-              label="Contact me"
-              subject={`Artwork enquiry: ${artwork.title}`}
-              message={`Hello Tina, I'm interested in "${artwork.title}" from the ${artwork.collection} collection. Could you please tell me more about it?`}
-            />
           )}
         </div>
       </div>

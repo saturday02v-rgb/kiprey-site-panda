@@ -8,52 +8,16 @@ import { artworks } from "../data/artworks";
 import { css } from "../../styled-system/css";
 import NewsletterSignup from "./NewsletterSignup";
 
-type AvailabilityFilter = "all" | "available";
-
 const preferredCollections = ["Free Spirit", "Nostalgia", "Wild Animals"];
-
-const activeFilterButtonStyle = css({
-  padding: "9px 12px",
-  border: "1px solid transparent",
-  borderRadius: "9999px",
-  backgroundColor: "#91475B",
-  color: "#FFFFFF",
-  fontSize: "11px",
-  fontWeight: "500",
-  letterSpacing: "0.1em",
-  textTransform: "uppercase",
-  cursor: "pointer",
-  _hover: { color: "#FFFFFF", backgroundColor: "#91475B" },
-  _focusVisible: { outline: "1.5px solid #B89291", outlineOffset: "2.25px" },
-});
-
-const inactiveFilterButtonStyle = css({
-  padding: "9px 12px",
-  border: "1px solid transparent",
-  borderRadius: "9999px",
-  backgroundColor: "transparent",
-  color: "#414141",
-  fontSize: "11px",
-  fontWeight: "500",
-  letterSpacing: "0.1em",
-  textTransform: "uppercase",
-  cursor: "pointer",
-  transition: "color 0.15s ease",
-  _hover: { color: "#B89291" },
-  _focusVisible: { outline: "1.5px solid #B89291", outlineOffset: "2.25px" },
-});
 
 export default function GalleryCollection() {
   const router = useRouter();
-  const [filter, setFilter] = useState<AvailabilityFilter>("all");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const nonCommissionWorks = artworks.filter(
     (artwork) => artwork.collection.trim().toLowerCase() !== "commissions",
   );
-  const visibleWorks = nonCommissionWorks.filter(
-    (artwork) => filter === "all" || artwork.status === "Available",
-  );
+  const visibleWorks = nonCommissionWorks;
   const remainingCollections = Array.from(
     new Set(nonCommissionWorks.map((artwork) => artwork.collection)),
   ).filter((collection) => !preferredCollections.includes(collection));
@@ -70,56 +34,6 @@ export default function GalleryCollection() {
 
   return (
     <>
-      <div
-        className={css({
-          display: "flex",
-          justifyContent: "flex-start",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "6px",
-          marginBottom: "48px",
-        })}
-        role="group"
-        aria-label="Filter paintings by availability"
-      >
-        <button
-          type="button"
-          aria-pressed={filter === "all"}
-          onClick={() => {
-            setFilter("all");
-            setSelectedIndex(null);
-          }}
-          className={
-            filter === "all"
-              ? activeFilterButtonStyle
-              : inactiveFilterButtonStyle
-          }
-        >
-          All Paintings
-        </button>
-        <span
-          aria-hidden="true"
-          className={css({ color: "#B89291", fontSize: "12px" })}
-        >
-          |
-        </span>
-        <button
-          type="button"
-          aria-pressed={filter === "available"}
-          onClick={() => {
-            setFilter("available");
-            setSelectedIndex(null);
-          }}
-          className={
-            filter === "available"
-              ? activeFilterButtonStyle
-              : inactiveFilterButtonStyle
-          }
-        >
-          Available Only
-        </button>
-      </div>
-
       {groups.length > 0 ? (
         <div
           className={css({

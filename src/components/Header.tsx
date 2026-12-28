@@ -10,7 +10,6 @@ import { artworks } from "../data/artworks";
 const navigation = [
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
-  { label: "Commissions", href: "/commissions" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -22,7 +21,6 @@ export default function Header() {
     "/",
     "/gallery",
     "/about",
-    "/commissions",
     "/contact",
     "/privacy-policy",
     "/subscribe",

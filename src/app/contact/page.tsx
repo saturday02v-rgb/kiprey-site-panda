@@ -59,8 +59,8 @@ export default function Contact() {
               margin: 0,
             })}
           >
-            Have a question, an idea, or interested in one of my paintings?
-            I'd love to hear from you. Feel free to drop me a message.
+            Have a question or idea? I'd love to hear from you. Feel free to
+            drop me a message.
           </p>
         </div>
 
