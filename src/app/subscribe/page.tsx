@@ -54,7 +54,7 @@ export default function SubscribePage() {
           transform: { base: "none", lg: "translateY(-50%)" },
           width: { base: "100%", lg: "36%" },
           maxWidth: { base: "none", lg: "520px" },
-          order: 1,
+          order: { base: 2, lg: 0 },
         })}
       >
         <NewsletterSignup layout="hero" />
@@ -71,7 +71,7 @@ export default function SubscribePage() {
           alignItems: "center",
           justifyContent: "center",
           zIndex: 1,
-          order: 2,
+          order: { base: 1, lg: 0 },
         })}
       >
         <div

@@ -2,7 +2,14 @@
 
 import { useEffect } from "react";
 import Script from "next/script";
+import { Caveat } from "next/font/google";
 import styles from "./NewsletterSignup.module.css";
+
+const caveat = Caveat({
+  variable: "--font-newsletter-caveat",
+  subsets: ["latin"],
+  weight: "400",
+});
 
 declare global {
   interface Window {
@@ -60,7 +67,12 @@ export default function NewsletterSignup({
           <div className="ml-form-embedWrapper embedForm">
             <div className="ml-form-embedBody ml-form-embedBodyDefault row-form">
               <div className="ml-form-embedContent">
-                <h2 id="newsletter-title">Kiprey Art Studio Newsletter</h2>
+                <h2
+                  id="newsletter-title"
+                  className={layout === "hero" ? caveat.variable : undefined}
+                >
+                  Kiprey Art Studio Newsletter
+                </h2>
                 <p>
                   Be the first to get information about my events and new art
                   collections.
@@ -128,7 +140,9 @@ export default function NewsletterSignup({
               style={{ display: "none" }}
             >
               <div className="ml-form-successContent">
-                <h2>Thank you!</h2>
+                <h2 className={layout === "hero" ? caveat.variable : undefined}>
+                  Thank you!
+                </h2>
                 <p>You have successfully joined our subscriber list.</p>
               </div>
             </div>

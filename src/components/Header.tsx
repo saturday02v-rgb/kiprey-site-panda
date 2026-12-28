@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { css } from "../../styled-system/css";
+import { artworks } from "../data/artworks";
 
 const navigation = [
   { label: "Gallery", href: "/gallery" },
@@ -17,8 +18,22 @@ export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isSubscribe = pathname === "/subscribe";
+  const knownPages = [
+    "/",
+    "/gallery",
+    "/about",
+    "/commissions",
+    "/contact",
+    "/privacy-policy",
+    "/subscribe",
+  ];
+  const isArtworkPage = artworks.some(
+    (artwork) => pathname === `/artwork/${artwork.id}`,
+  );
+  const isNotFound = !knownPages.includes(pathname) && !isArtworkPage;
+  const isLightHeader = isHome || isSubscribe || isNotFound;
 
-  const mainColor = isHome || isSubscribe ? "#FFFFFF" : "#91475B";
+  const mainColor = isLightHeader ? "#FFFFFF" : "#91475B";
   const hoverColor = "#B89291";
 
   return (
@@ -57,7 +72,7 @@ export default function Header() {
             objectFit: "contain",
             filter: isHome
               ? "none"
-              : isSubscribe
+              : isLightHeader
                 ? "brightness(0) invert(1)"
                 : "brightness(0) saturate(100%) invert(30%) sepia(17%) saturate(1600%) hue-rotate(286deg) brightness(88%) contrast(88%)",
             transition: "filter 0.2s ease",
