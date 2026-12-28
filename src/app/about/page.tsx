@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Caveat, Quicksand } from "next/font/google";
 import { css } from "../../../styled-system/css";
 import ContactButton from "../../components/ContactButton";
-import ActionLink from "../../components/ActionLink";
 import NewsletterSignup from "../../components/NewsletterSignup";
 
 const caveat = Caveat({
@@ -254,7 +253,7 @@ export default function About() {
               })}`}
             >
               <Image
-                src="/images/hero-cat2.JPG"
+                src="/images/hero-cat2.GPG.jpeg"
                 alt="A cat among garden plants — painting by Tina Kiprey"
                 fill
                 sizes="(max-width: 300px) 100vw, 45vw"
@@ -384,14 +383,6 @@ export default function About() {
     })}
   >
 <ContactButton label="Contact me" />
-
-    <ActionLink
-      href="/cv.pdf"
-      target="_blank"
-      variant="outline"
-    >
-      Download CV
-    </ActionLink>
   </div>
 </section>
 

@@ -166,9 +166,15 @@
   height: 60px !important;
   box-sizing: border-box !important;
   padding: 0 24px !important;
-  border: 0 !important;
+  border: 0 solid #2d4620 !important;
   border-radius: 9999px !important;
-  background: #2d4620 !important;
+  background-image: linear-gradient(
+      rgba(45, 70, 32, 0.3),
+      rgba(45, 70, 32, 0.3)
+    ),
+    url("/images/button-background.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
   color: #ffffff !important;
   cursor: pointer;
   font-family: var(--font-quicksand), sans-serif !important;
@@ -176,12 +182,15 @@
   font-weight: 500 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .mailerLite :global(.ml-form-embedSubmit button.primary:hover) {
-  background: #b89291 !important;
-  color: #2d4620 !important;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.35),
+      rgba(255, 255, 255, 0.35)
+    ),
+    url("/images/button-background.webp") !important;
 }
 
 .mailerLite :global(.ml-error input) {

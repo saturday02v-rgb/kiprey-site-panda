@@ -46,7 +46,7 @@ export default function Gallery() {
           })}
         >
           <Image
-            src="/images/hero-cat2.JPG"
+            src="/images/hero-cat2.GPG.jpeg"
             alt="Watching the Garden painting"
             fill
             priority

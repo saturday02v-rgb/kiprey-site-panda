@@ -60,7 +60,7 @@ export const artworks: Artwork[] = [
   {
     id: "watching-the-garden",
     title: "Watching the Garden",
-    image: "/images/hero-cat2.JPG",
+    image: "/images/hero-cat2.GPG.jpeg",
     size: "40 x 40 cm",
     price: "€290",
     medium: "Oil on canvas",
